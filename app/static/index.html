@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Research Paper Intelligence Hub</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <div class="brand-mark">RI</div>
+          <div>
+            <h1>Research Intelligence</h1>
+            <p>arXiv sync hub</p>
+          </div>
+        </div>
+
+        <nav class="nav-list" aria-label="Views">
+          <button class="nav-item active" data-view="dashboard">Dashboard</button>
+          <button class="nav-item" data-view="library">Library</button>
+          <button class="nav-item" data-view="signals">Signals</button>
+        </nav>
+
+        <section class="side-section">
+          <div class="section-label">Topics</div>
+          <div id="topicList" class="topic-list"></div>
+        </section>
+
+        <section class="sync-panel">
+          <div>
+            <div class="section-label">Sync</div>
+            <p id="syncStatus">Ready</p>
+          </div>
+          <button id="syncButton" class="primary-button">Sync latest</button>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Local research OS</p>
+            <h2 id="viewTitle">Dashboard</h2>
+          </div>
+          <div class="search-bar">
+            <input id="searchInput" type="search" placeholder="Search papers, methods, datasets..." />
+            <button id="searchButton">Search</button>
+          </div>
+        </header>
+
+        <section id="dashboardView" class="view active">
+          <div class="metric-grid">
+            <article class="metric">
+              <span>Total papers</span>
+              <strong id="totalPapers">0</strong>
+            </article>
+            <article class="metric">
+              <span>Tracked topics</span>
+              <strong id="topicCount">0</strong>
+            </article>
+            <article class="metric">
+              <span>Top category</span>
+              <strong id="topCategory">--</strong>
+            </article>
+            <article class="metric">
+              <span>Last sync</span>
+              <strong id="lastSync">--</strong>
+            </article>
+          </div>
+
+          <div class="dashboard-grid">
+            <section class="panel wide">
+              <div class="panel-header">
+                <h3>Fresh papers</h3>
+                <button class="ghost-button" data-view-target="library">Open library</button>
+              </div>
+              <div id="freshPapers" class="paper-list compact"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Topic coverage</h3>
+              </div>
+              <div id="topicBars" class="bar-list"></div>
+            </section>
+
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Research map</h3>
+              </div>
+              <div id="researchMap" class="research-map"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="libraryView" class="view">
+          <div class="library-layout">
+            <section class="paper-browser">
+              <div class="panel-header">
+                <h3>Paper library</h3>
+                <select id="topicFilter" aria-label="Topic filter">
+                  <option value="">All topics</option>
+                </select>
+              </div>
+              <div id="paperList" class="paper-list"></div>
+            </section>
+
+            <section class="paper-detail" id="paperDetail">
+              <div class="empty-state">Select a paper to inspect its claims, methods, and related work.</div>
+            </section>
+          </div>
+        </section>
+
+        <section id="signalsView" class="view">
+          <div class="dashboard-grid">
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Trending terms</h3>
+              </div>
+              <div id="trendTags" class="tag-cloud"></div>
+            </section>
+            <section class="panel">
+              <div class="panel-header">
+                <h3>Categories</h3>
+              </div>
+              <div id="categoryBars" class="bar-list"></div>
+            </section>
+            <section class="panel wide">
+              <div class="panel-header">
+                <h3>Sync history</h3>
+              </div>
+              <div id="syncHistory" class="sync-history"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
